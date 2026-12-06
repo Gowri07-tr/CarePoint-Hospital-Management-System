@@ -1,0 +1,123 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h2>Doctors</h2>
+            <p>Manage hospital doctors and their department assignments</p>
+        </div>
+    </div>
+
+    <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <div class="form-card">
+        <h3>{{ editingId !== null ? 'Edit Doctor' : 'Add New Doctor' }}</h3>
+
+        <form (ngSubmit)="saveDoctor()" #doctorForm="ngForm">
+
+            <div class="form-group">
+                <label>Doctor Name</label>
+                <input type="text" name="name" [(ngModel)]="doctor.name" placeholder="Enter doctor name" required
+                    maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label>Specialization</label>
+                <input type="text" name="specialization" [(ngModel)]="doctor.specialization"
+                    placeholder="Enter specialization" required>
+            </div>
+
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" name="phone" [(ngModel)]="doctor.phone" placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" [(ngModel)]="doctor.email" placeholder="Enter email address">
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <select name="departmentId" [(ngModel)]="doctor.departmentId" required>
+                    <option [ngValue]="null" disabled>Select Department</option>
+                    <option *ngFor="let dept of departments" [ngValue]="dept.id">
+                        {{ dept.name }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" [disabled]="doctorForm.invalid">
+                    {{ editingId !== null ? 'Update Doctor' : 'Add Doctor' }}
+                </button>
+
+                <button type="button" class="cancel-btn" (click)="resetForm()">
+                    Clear
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="table-card">
+
+        <h3>Doctor List</h3>
+
+        <p *ngIf="loading">Loading doctors...</p>
+
+        <table *ngIf="!loading">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Qualification</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let doc of doctors">
+                    <td>{{ doc.id }}</td>
+                    <td>{{ doc.name }}</td>
+                    <td>{{ doc.specialization }}</td>
+                    <td>{{ doc.qualification }}</td>
+                    <td>{{ doc.phone }}</td>
+                    <td>{{ doc.email }}</td>
+                    <td>{{ doc.department?.name || doc.departmentName || '-' }}</td>
+
+                    <td>
+                        <button class="edit-btn" type="button" (click)="editDoctor(doc)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn" type="button" (click)="deleteDoctor(doc.id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+                <tr *ngIf="doctors.length === 0">
+                    <td colspan="8" class="empty-message">
+                        No doctors found.
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,259 @@
+<div class="patient-booking-page">
+
+    <!-- HERO SECTION -->
+    <section class="booking-hero">
+        <div class="hero-content">
+            <span class="hero-tag">WELCOME TO CAREPOINT</span>
+
+            <h1>Your Health,<br>Our Priority.</h1>
+
+            <p>
+                Quality healthcare made accessible. Find the right specialist
+                and book your appointment with ease.
+            </p>
+
+            <div class="hero-highlights">
+                <div>
+                    <strong>15+</strong>
+                    <span>Departments</span>
+                </div>
+                <div>
+                    <strong>Expert</strong>
+                    <span>Doctors</span>
+                </div>
+                <div>
+                    <strong>Easy</strong>
+                    <span>Booking</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-icon">✚</div>
+            <h2>Care that puts you first.</h2>
+            <p>Book your consultation in just a few simple steps.</p>
+        </div>
+    </section>
+
+    <!-- BOOKING INTRODUCTION -->
+    <section class="booking-intro" id="booking">
+        <span class="section-tag">ONLINE APPOINTMENT</span>
+        <h2>Book Your Appointment</h2>
+        <p>Choose your specialist, select a convenient time and confirm your visit.</p>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section class="booking-section">
+
+        <form class="booking-form" (ngSubmit)="bookAppointment()">
+
+            <!-- STEP 1 -->
+            <div class="form-section">
+
+                <div class="form-section-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h3>Choose Your Doctor</h3>
+                        <p>Select a department and specialist.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Department <span>*</span></label>
+
+                        <select name="departmentId" [(ngModel)]="booking.departmentId" (change)="onDepartmentChange()"
+                            required>
+
+                            <option value="">Select Department</option>
+
+                            <option *ngFor="let department of departments" [value]="department.id">
+                                {{ department.name }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Doctor <span>*</span></label>
+
+                        <select name="doctorId" [(ngModel)]="booking.doctorId" (change)="onDoctorChange()"
+                            [disabled]="!booking.departmentId" required>
+
+                            <option value="">Select Doctor</option>
+
+                            <option *ngFor="let doctor of doctors" [value]="doctor.id">
+                                {{ doctor.name }} - {{ doctor.specialization }}
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="form-section">
+
+                <div class="form-section-heading">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h3>Select Date & Time</h3>
+                        <p>Choose an available appointment slot.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Appointment Date <span>*</span></label>
+
+                        <input type="date" name="appointmentDate" [(ngModel)]="booking.appointmentDate"
+                            (change)="onDateChange()" [disabled]="!booking.doctorId" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Available Time Slots <span>*</span></label>
+
+                        <select name="startTime" [(ngModel)]="booking.startTime" [disabled]="!booking.appointmentDate"
+                            required>
+
+                            <option value="">Select Time Slot</option>
+
+                            <option *ngFor="let time of availableTimes" [value]="time">
+                                {{ time }}
+                            </option>
+                        </select>
+
+                        <p *ngIf="booking.appointmentDate && availableTimes.length === 0" class="info-message">
+                            No available slots for this date. Please choose another date.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="form-section">
+
+                <div class="form-section-heading">
+                    <span class="step-number">03</span>
+                    <div>
+                        <h3>Patient Information</h3>
+                        <p>Enter your details to complete the booking.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name <span>*</span></label>
+                        <input type="text" name="name" [(ngModel)]="booking.name" placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address <span>*</span></label>
+                        <input type="email" name="email" [(ngModel)]="booking.email"
+                            placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number <span>*</span></label>
+                        <input type="tel" name="phone" [(ngModel)]="booking.phone" placeholder="10-digit mobile number"
+                            maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth <span>*</span></label>
+                        <input type="date" name="dateOfBirth" [(ngModel)]="booking.dateOfBirth" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender <span>*</span></label>
+
+                        <select name="gender" [(ngModel)]="booking.gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Address <span>*</span></label>
+                        <textarea name="address" [(ngModel)]="booking.address" placeholder="Enter your address" rows="3"
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Purpose of Visit</label>
+                        <textarea name="purpose" [(ngModel)]="booking.purpose"
+                            placeholder="Briefly describe the reason for your visit" rows="3"></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            <div *ngIf="errorMessage" class="error-message">
+                {{ errorMessage }}
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div *ngIf="successMessage" class="success-message">
+                {{ successMessage }}
+            </div>
+
+            <!-- CONFIRMATION -->
+            <div *ngIf="confirmationDetails" class="confirmation-card">
+
+                <div class="confirmation-icon">✓</div>
+
+                <h3>Appointment Confirmed!</h3>
+                <p>Your appointment has been successfully booked.</p>
+
+                <div class="confirmation-details">
+                    <p><strong>Patient:</strong> {{ confirmationDetails.patientName }}</p>
+                    <p><strong>Department:</strong> {{ confirmationDetails.departmentName }}</p>
+                    <p><strong>Doctor:</strong> {{ confirmationDetails.doctorName }}</p>
+                    <p><strong>Date:</strong> {{ confirmationDetails.date }}</p>
+                    <p><strong>Time:</strong> {{ confirmationDetails.time }}</p>
+                    <p><strong>Status:</strong> {{ confirmationDetails.status }}</p>
+                </div>
+
+            </div>
+
+            <!-- SUBMIT -->
+            <div class="booking-submit">
+                <p>Your appointment details will be saved securely.</p>
+
+                <button type="submit" class="book-button" [disabled]="submitting">
+                    {{ submitting ? 'Booking Your Appointment...' : 'Confirm Appointment →' }}
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="trust-section">
+        <div>
+            <span>✚</span>
+            <h3>Expert Specialists</h3>
+            <p>Connect with doctors across multiple departments.</p>
+        </div>
+
+        <div>
+            <span>◷</span>
+            <h3>Convenient Scheduling</h3>
+            <p>Choose from available appointment time slots.</p>
+        </div>
+
+        <div>
+            <span>✓</span>
+            <h3>Easy Confirmation</h3>
+            <p>Receive confirmation after successfully booking.</p>
+        </div>
+    </section>
+
+</div>

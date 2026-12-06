@@ -1,0 +1,97 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h2>Departments</h2>
+            <p>Manage hospital departments</p>
+        </div>
+    </div>
+
+    <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <div class="form-card">
+        <h3>{{ editingId !== null ? 'Edit Department' : 'Add New Department' }}</h3>
+
+        <form (ngSubmit)="saveDepartment()" #departmentForm="ngForm">
+
+            <div class="form-group">
+                <label>Department Name</label>
+                <input type="text" name="name" [(ngModel)]="department.name" placeholder="Enter department name"
+                    required maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" [(ngModel)]="department.description"
+                    placeholder="Enter department description" maxlength="500">
+                </textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" [disabled]="departmentForm.invalid">
+                    {{ editingId !== null ? 'Update Department' : 'Add Department' }}
+                </button>
+
+                <button type="button" class="cancel-btn" (click)="resetForm()">
+                    Clear
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="table-card">
+        <h3>Department List</h3>
+
+        <p *ngIf="loading">Loading departments...</p>
+
+        <table *ngIf="!loading">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Department Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let dept of departments">
+                    <td>{{ dept.id }}</td>
+                    <td>{{ dept.name }}</td>
+                    <td>{{ dept.description || '-' }}</td>
+
+                    <td>
+                        <span [class.active-status]="dept.active" [class.inactive-status]="!dept.active">
+                            {{ dept.active ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <button class="edit-btn" type="button" (click)="editDepartment(dept)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn" type="button" (click)="deleteDepartment(dept.id!)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+                <tr *ngIf="departments.length === 0">
+                    <td colspan="5" class="empty-message">
+                        No departments found.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

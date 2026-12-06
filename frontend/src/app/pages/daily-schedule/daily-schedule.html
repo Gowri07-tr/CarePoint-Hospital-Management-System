@@ -1,0 +1,111 @@
+<div class="schedule-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Daily Schedule</h1>
+            <p>View and manage the daily appointment schedule.</p>
+        </div>
+    </div>
+
+    <div class="date-selector">
+        <label for="scheduleDate">Select Date</label>
+
+        <input type="date" id="scheduleDate" name="scheduleDate" [(ngModel)]="selectedDate"
+            (ngModelChange)="onDateChange()">
+    </div>
+
+    <div class="summary-cards">
+
+        <div class="summary-card total">
+            <h3>Total Appointments</h3>
+            <p>{{ totalAppointments }}</p>
+        </div>
+
+        <div class="summary-card booked">
+            <h3>Booked</h3>
+            <p>{{ bookedAppointments }}</p>
+        </div>
+
+        <div class="summary-card completed">
+            <h3>Completed</h3>
+            <p>{{ completedAppointments }}</p>
+        </div>
+
+        <div class="summary-card cancelled">
+            <h3>Cancelled</h3>
+            <p>{{ cancelledAppointments }}</p>
+        </div>
+
+    </div>
+
+    <div class="schedule-section">
+
+        <h2>Appointment Schedule</h2>
+
+        <p *ngIf="loading" class="loading-message">
+            Loading schedule...
+        </p>
+
+        <p *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+        </p>
+
+        <div class="table-wrapper" *ngIf="!loading && !errorMessage">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Purpose</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let item of appointments">
+
+                        <td>{{ item.id }}</td>
+
+                        <td>
+                            {{ item.startTime }} - {{ item.endTime }}
+                        </td>
+
+                        <td>{{ item.patient?.name }}</td>
+
+                        <td>{{ item.doctor?.name }}</td>
+
+                        <td>
+                            {{ item.doctor?.department?.name || '-' }}
+                        </td>
+
+                        <td>{{ item.purpose || '-' }}</td>
+
+                        <td>
+                            <span class="status-badge" [ngClass]="item.status?.toLowerCase()">
+                                {{ item.status }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr *ngIf="appointments.length === 0">
+                        <td colspan="7" class="no-data">
+                            No appointments scheduled for this date.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

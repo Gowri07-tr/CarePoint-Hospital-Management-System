@@ -1,0 +1,126 @@
+@if (isPatientPortal) {
+
+<!-- PATIENT PORTAL -->
+<div class="patient-layout">
+
+  <header class="patient-header">
+    <div class="patient-brand">
+      <span class="brand-icon">✚</span>
+      <div>
+        <h2>CarePoint</h2>
+        <small>Your Health, Our Priority</small>
+      </div>
+    </div>
+
+    <nav class="patient-nav">
+      <a routerLink="/book-appointment" routerLinkActive="active">
+        Home
+      </a>
+      <a routerLink="/book-appointment" fragment="booking">
+        Book Appointment
+      </a>
+    </nav>
+  </header>
+
+  <main class="patient-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="patient-footer">
+    <h3>CarePoint Hospital</h3>
+    <p>Providing compassionate care and convenient appointments.</p>
+    <small>© 2026 CarePoint. All rights reserved.</small>
+  </footer>
+
+</div>
+
+} @else if (isAdminLogin) {
+
+<!-- INDEPENDENT ADMIN LOGIN PAGE -->
+<router-outlet></router-outlet>
+
+} @else {
+
+<!-- ADMINISTRATOR PORTAL -->
+<div class="app-container">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <span class="brand-icon">✚</span>
+      <div>
+        <h2>CarePoint</h2>
+        <small>Hospital Administration</small>
+      </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span>⌂</span> Dashboard
+      </a>
+
+      <a routerLink="/departments" routerLinkActive="active">
+        <span>▤</span> Departments
+      </a>
+
+      <a routerLink="/doctors" routerLinkActive="active">
+        <span>⚕</span> Doctors
+      </a>
+
+      <a routerLink="/availability" routerLinkActive="active">
+        Availability Slots
+      </a>
+
+      <a routerLink="/patients" routerLinkActive="active">
+        <span>♙</span> Patients
+      </a>
+
+      <a routerLink="/appointments" routerLinkActive="active">
+        <span>▣</span> Appointments
+      </a>
+
+      <a routerLink="/daily-schedule" routerLinkActive="active">
+        <span>◷</span> Daily Schedule
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="admin-avatar">A</div>
+      <div>
+        <strong>Administrator</strong>
+        <small>Hospital Admin</small>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Hospital Administration</h1>
+        <p>Manage your hospital operations in one place.</p>
+      </div>
+
+      <div class="admin-profile">
+        <span>🔔</span>
+        <span class="profile-circle">A</span>
+        <strong>Admin</strong>
+
+        <button class="logout-btn" (click)="logout()">
+          Logout ↗
+        </button>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>
+
+}

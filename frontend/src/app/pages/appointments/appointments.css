@@ -1,0 +1,241 @@
+.appointments-container {
+    padding: 25px;
+    color: #263445;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    color: #718096;
+}
+
+.appointment-form,
+.appointments-table-section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.appointment-form h2,
+.appointments-table-section h2 {
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 11px 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #4776d0;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #315fc4;
+    color: white;
+}
+
+.btn-secondary {
+    background: #e8edf4;
+    color: #344054;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+th,
+td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8edf2;
+    font-size: 14px;
+}
+
+th {
+    background: #f3f6fa;
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.booked {
+    background: #e0edff;
+    color: #2455a4;
+}
+
+.completed {
+    background: #dcfce7;
+    color: #16713b;
+}
+
+.cancelled {
+    background: #fee2e2;
+    color: #b42318;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-edit {
+    background: #e0edff;
+    color: #2455a4;
+}
+
+.btn-cancel {
+    background: #fff0d6;
+    color: #975a00;
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #b42318;
+}
+
+.success-message {
+    color: #16803d;
+    margin-top: 15px;
+}
+
+.error-message {
+    color: #c62828;
+    margin-top: 15px;
+}
+
+.no-data {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+}
+
+@media (max-width: 768px) {
+    .appointments-container {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .calendar-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 24px;
+        margin: 20px 0;
+        background: #f0fdfa;
+        border: 1px solid #b7e4dc;
+        border-radius: 12px;
+    }
+
+    .calendar-info h3 {
+        margin: 0 0 7px;
+        color: #115e59;
+        font-size: 18px;
+    }
+
+    .calendar-info p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .google-calendar-btn {
+        padding: 12px 20px;
+        background: #0f766e;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .google-calendar-btn:hover {
+        background: #115e59;
+    }
+
+    @media (max-width: 650px) {
+        .calendar-toolbar {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+}

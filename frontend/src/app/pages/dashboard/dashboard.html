@@ -1,0 +1,82 @@
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Hospital Dashboard</h1>
+            <p>Overview of hospital administration and appointments.</p>
+        </div>
+
+        <button class="refresh-btn" (click)="loadDashboard()">
+            Refresh Dashboard
+        </button>
+    </div>
+
+    <p *ngIf="loading" class="loading-message">
+        Loading dashboard information...
+    </p>
+
+    <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+    </p>
+
+    <div class="stats-grid" *ngIf="!loading">
+
+        <div class="stat-card departments">
+            <div class="stat-icon">🏥</div>
+            <div>
+                <h3>Total Departments</h3>
+                <p>{{ totalDepartments }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card doctors">
+            <div class="stat-icon">👨‍⚕️</div>
+            <div>
+                <h3>Active Doctors</h3>
+                <p>{{ totalDoctors }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card patients">
+            <div class="stat-icon">👥</div>
+            <div>
+                <h3>Total Patients</h3>
+                <p>{{ totalPatients }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card appointments">
+            <div class="stat-icon">📅</div>
+            <div>
+                <h3>Total Appointments</h3>
+                <p>{{ totalAppointments }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card today">
+            <div class="stat-icon">🗓️</div>
+            <div>
+                <h3>Today's Appointments</h3>
+                <p>{{ todayAppointments }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card availability">
+            <div class="stat-icon">⏰</div>
+            <div>
+                <h3>Active Availability</h3>
+                <p>{{ activeAvailability }}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-info" *ngIf="!loading && !errorMessage">
+        <h2>System Overview</h2>
+        <p>
+            Manage departments, doctors, patients, availability schedules
+            and appointments from the hospital administration system.
+        </p>
+    </div>
+
+</div>

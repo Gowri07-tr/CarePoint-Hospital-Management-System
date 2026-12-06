@@ -1,0 +1,126 @@
+<div class="patients-container">
+
+
+    <h2>Patient Management</h2>
+
+    <div class="patient-form">
+
+        <h3>{{ editingId ? 'Update Patient' : 'Register New Patient' }}</h3>
+
+        <form (ngSubmit)="savePatient()">
+
+            <div class="form-group">
+                <label>Patient Name</label>
+                <input type="text" name="name" [(ngModel)]="patient.name" placeholder="Enter patient name" required />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" [(ngModel)]="patient.email" placeholder="Enter email address"
+                    required />
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" [(ngModel)]="patient.phone" placeholder="10-digit phone number"
+                    maxlength="10" required />
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dateOfBirth" [(ngModel)]="patient.dateOfBirth" [max]="" required />
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" [(ngModel)]="patient.gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address" [(ngModel)]="patient.address" placeholder="Enter address" rows="3"
+                    required></textarea>
+            </div>
+
+            <button type="submit">
+                {{ editingId ? 'Update Patient' : 'Register Patient' }}
+            </button>
+
+            <button type="button" class="reset-btn" (click)="resetForm()">
+                Clear
+            </button>
+
+        </form>
+
+        <p class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+        </p>
+
+        <p class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </p>
+
+    </div>
+
+    <div class="patient-list">
+
+        <h3>Registered Patients</h3>
+
+        <p>Patient count: {{ patients.length }}</p>
+
+        <p *ngIf="loading">Loading patients...</p>
+
+        <p *ngIf="!loading && patients.length === 0">
+            No patients registered yet.
+        </p>
+
+        <div class="table-wrapper">
+            <p>Patients loaded: {{ patients.length }}</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let p of patients">
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.email }}</td>
+                        <td>{{ p.phone }}</td>
+                        <td>{{ p.dateOfBirth || 'N/A' }}</td>
+                        <td>{{ p.gender }}</td>
+                        <td>{{ p.address }}</td>
+
+                        <td>
+                            <button type="button" (click)="editPatient(p)">
+                                Edit
+                            </button>
+
+                            <button type="button" class="delete-btn" (click)="deletePatient(p.id)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

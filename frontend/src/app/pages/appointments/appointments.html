@@ -1,0 +1,178 @@
+<div class="appointments-container">
+
+    <div class="page-header">
+        <h1>Appointment Management</h1>
+        <p>Book and manage patient appointments.</p>
+    </div>
+
+    <!-- GOOGLE CALENDAR INTEGRATION -->
+    <div class="calendar-toolbar">
+        <div class="calendar-info">
+            <h3>📅 Google Calendar Integration</h3>
+            <p>Connect your Google Calendar to sync hospital appointments.</p>
+        </div>
+
+        <button type="button" class="google-calendar-btn" (click)="connectGoogleCalendar()">
+            Connect Google Calendar
+        </button>
+    </div>
+
+    <div class="appointment-form">
+
+        <h2>{{ editingId ? 'Update Appointment' : 'Book New Appointment' }}</h2>
+
+        <form (ngSubmit)="saveAppointment()" #appointmentForm="ngForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Patient</label>
+                    <select name="patientId" [(ngModel)]="appointment.patientId" required>
+                        <option [ngValue]="null">Select Patient</option>
+                        <option *ngFor="let patient of patients" [ngValue]="patient.id">
+                            {{ patient.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Doctor</label>
+                    <select name="doctorId" [(ngModel)]="appointment.doctorId" required>
+                        <option [ngValue]="null">Select Doctor</option>
+                        <option *ngFor="let doctor of doctors" [ngValue]="doctor.id">
+                            {{ doctor.name }} - {{ doctor.specialization }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Date</label>
+                    <input type="date" name="appointmentDate" [(ngModel)]="appointment.appointmentDate" [min]="today"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Time</label>
+                    <input type="time" name="startTime" [(ngModel)]="appointment.startTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label>End Time</label>
+                    <input type="time" name="endTime" [(ngModel)]="appointment.endTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Status</label>
+                    <select name="status" [(ngModel)]="appointment.status" required>
+                        <option *ngFor="let status of statuses" [value]="status">
+                            {{ status }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Purpose</label>
+                    <textarea name="purpose" [(ngModel)]="appointment.purpose" maxlength="300" rows="3"
+                        placeholder="Enter appointment purpose">
+                    </textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    {{ editingId ? 'Update Appointment' : 'Book Appointment' }}
+                </button>
+
+                <button type="button" class="btn-secondary" (click)="resetForm()">
+                    Clear
+                </button>
+            </div>
+
+        </form>
+
+        <p class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+        </p>
+
+        <p class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </p>
+
+    </div>
+
+    <div class="appointments-table-section">
+
+        <h2>Appointment Records</h2>
+
+        <p *ngIf="loading">Loading appointments...</p>
+
+        <div class="table-wrapper" *ngIf="!loading">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Status</th>
+                        <th>Purpose</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of appointments">
+
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.patient?.name }}</td>
+                        <td>{{ item.doctor?.name }}</td>
+                        <td>{{ item.appointmentDate }}</td>
+                        <td>{{ item.startTime }}</td>
+                        <td>{{ item.endTime }}</td>
+
+                        <td>
+                            <span class="status-badge" [ngClass]="item.status?.toLowerCase()">
+                                {{ item.status }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.purpose || '-' }}</td>
+
+                        <td class="action-buttons">
+
+                            <button type="button" class="btn-edit" (click)="editAppointment(item)">
+                                ✏️ Edit
+                            </button>
+
+                            <button class="btn-cancel"
+                                *ngIf="item.status !== 'CANCELLED' && item.status !== 'COMPLETED'"
+                                (click)="cancelAppointment(item)">
+                                Cancel
+                            </button>
+
+                            <button class="btn-delete" (click)="deleteAppointment(item.id)">
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr *ngIf="appointments.length === 0">
+                        <td colspan="9" class="no-data">
+                            No appointments available.
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

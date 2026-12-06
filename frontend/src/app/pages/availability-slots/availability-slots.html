@@ -1,0 +1,145 @@
+<div class="availability-container">
+
+    <h2>Doctor Availability Management</h2>
+
+    <!-- Availability Form -->
+    <div class="availability-form">
+
+        <h3>{{ editingId ? 'Update Availability' : 'Add Doctor Availability' }}</h3>
+
+        <form (ngSubmit)="saveAvailability()">
+
+            <div class="form-group">
+                <label>Select Doctor</label>
+
+                <select name="doctorId" [(ngModel)]="availability.doctorId" required>
+                    <option [ngValue]="null">Select Doctor</option>
+
+                    <option *ngFor="let doctor of doctors" [ngValue]="doctor.id">
+                        {{ doctor.name }} - {{ doctor.specialization }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Working Day</label>
+
+                <select name="dayOfWeek" [(ngModel)]="availability.dayOfWeek" required>
+                    <option value="">Select Day</option>
+
+                    <option *ngFor="let day of days" [value]="day">
+                        {{ day }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Start Time</label>
+
+                <input type="time" name="startTime" [(ngModel)]="availability.startTime" required />
+            </div>
+
+            <div class="form-group">
+                <label>End Time</label>
+
+                <input type="time" name="endTime" [(ngModel)]="availability.endTime" required />
+            </div>
+
+            <div class="form-group">
+                <label>Slot Duration (Minutes)</label>
+
+                <input type="number" name="slotDurationMinutes" [(ngModel)]="availability.slotDurationMinutes" min="10"
+                    max="120" step="1" required />
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" name="active" [(ngModel)]="availability.active" />
+                    Active
+                </label>
+            </div>
+
+            <button type="submit">
+                {{ editingId ? 'Update Availability' : 'Add Availability' }}
+            </button>
+
+            <button type="button" class="reset-btn" (click)="resetForm()">
+                Clear
+            </button>
+
+        </form>
+
+        <p class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+        </p>
+
+        <p class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </p>
+
+    </div>
+
+    <!-- Availability Table -->
+    <div class="availability-list">
+
+        <h3>Doctor Schedules</h3>
+
+        <p *ngIf="loading">Loading schedules...</p>
+
+        <p *ngIf="!loading && availabilities.length === 0">
+            No availability schedules found.
+        </p>
+
+        <div class="table-wrapper" *ngIf="availabilities.length > 0">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Working Day</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Slot Duration</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of availabilities">
+
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.doctor?.name }}</td>
+                        <td>{{ item.doctor?.specialization }}</td>
+                        <td>{{ item.dayOfWeek }}</td>
+                        <td>{{ item.startTime }}</td>
+                        <td>{{ item.endTime }}</td>
+                        <td>{{ item.slotDurationMinutes }} min</td>
+
+                        <td>
+                            <span [class.active-status]="item.active" [class.inactive-status]="!item.active">
+                                {{ item.active ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button type="button" (click)="editAvailability(item)">
+                                Edit
+                            </button>
+
+                            <button type="button" class="delete-btn" (click)="deleteAvailability(item.id)">
+                                Delete
+                            </button>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
