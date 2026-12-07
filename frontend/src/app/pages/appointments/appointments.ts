@@ -265,6 +265,6 @@ export class Appointments implements OnInit {
   }
 
   connectGoogleCalendar(): void {
-    window.location.href = 'http://localhost:8080/api/calendar/connect';
+    window.location.href = 'https://carepoint-hospital-management-system-2u34.onrender.com/api/calendar/connect';
   }
 }

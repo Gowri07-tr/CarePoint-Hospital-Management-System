@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class DailyScheduleService {
 
-    private apiUrl = 'http://localhost:8080/api/schedule';
+    private apiUrl = 'https://carepoint-hospital-management-system-2u34.onrender.com/api/schedule';
 
     constructor(private http: HttpClient) { }
 

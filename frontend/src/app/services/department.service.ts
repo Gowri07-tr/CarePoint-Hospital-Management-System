@@ -14,7 +14,7 @@ export interface Department {
 })
 export class DepartmentService {
 
-    private apiUrl = 'http://localhost:8080/api/departments';
+    private apiUrl = 'https://carepoint-hospital-management-system-2u34.onrender.com/api/departments';
 
     constructor(private http: HttpClient) { }
 
