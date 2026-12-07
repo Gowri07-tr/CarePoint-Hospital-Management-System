@@ -11,7 +11,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")
+@CrossOrigin(origins = {
+        "http://localhost:4200",
+        "https://care-point-hospital-management-syst.vercel.app"
+}, allowCredentials = "true")
 public class AdminAuthController {
 
     private final AdminAuthService authService;
