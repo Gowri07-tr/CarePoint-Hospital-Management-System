@@ -4,9 +4,10 @@ A web-based hospital management application designed to simplify hospital admini
 
 ## 🌐 Live Application
 
-- **Patient Portal:** https://care-point-hospital-management-syst.vercel.app/book-appointment?utm_source=chatgpt.com
+- **Patient Portal:** https://care-point-hospital-management-syst.vercel.app/book-appointment
 - **Admin Login:** https://care-point-hospital-management-syst.vercel.app/dashboard
-
+admin mail:admin@carepoint.com
+pwd:grace4goose
 ## 🛠️ Technologies Used
 
 **Frontend**
