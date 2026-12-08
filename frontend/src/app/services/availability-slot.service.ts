@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class AvailabilitySlotService {
 
-    private apiUrl = 'https://carepoint-hospital-management-system-2u34.onrender.com/api/availability';
+    private apiUrl = '/api/availability';
 
     constructor(private http: HttpClient) { }
 

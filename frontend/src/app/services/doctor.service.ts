@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class DoctorService {
 
-    private apiUrl = 'https://carepoint-hospital-management-system-2u34.onrender.com/api/doctors';
+    private apiUrl = '/api/doctors';
 
     constructor(private http: HttpClient) { }
 

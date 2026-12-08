@@ -2,7 +2,7 @@
     "rewrites": [
         {
             "source": "/api/:path*",
-            "destination": "https://carepoint-hospital-management-system-2u34.onrender.com/api/:path*"
+            "destination": "/api/:path*"
         }
     ]
 }

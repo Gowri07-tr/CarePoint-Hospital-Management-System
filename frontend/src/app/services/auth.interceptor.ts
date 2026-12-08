@@ -2,7 +2,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
-    if (req.url.startsWith('https://carepoint-hospital-management-system-2u34.onrender.com')) {
+    if (req.url.startsWith('')) {
         const clonedRequest = req.clone({
             withCredentials: true
         });
