@@ -33,11 +33,16 @@ public class AdminAuthController {
 
         if (email == null || password == null ||
                 !authService.login(email, password)) {
+            System.out.println("ADMIN LOGIN FAILED");
             return ResponseEntity.status(401)
                     .body(Map.of("message", "Invalid email or password"));
         }
 
+        System.out.println("LOGIN VALIDATED");
+
         session.setAttribute("adminAuthenticated", true);
+
+        System.out.println("ADMIN SESSION CREATED: " + session.getId());
 
         return ResponseEntity.ok(
                 Map.of("message", "Login successful"));
@@ -56,6 +61,8 @@ public class AdminAuthController {
 
         boolean authenticated = Boolean.TRUE.equals(
                 session.getAttribute("adminAuthenticated"));
+
+        System.out.println("ADMIN SESSION CHECK: " + authenticated);
 
         return ResponseEntity.ok(
                 Map.of("authenticated", authenticated));
