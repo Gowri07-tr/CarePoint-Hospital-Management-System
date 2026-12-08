@@ -40,9 +40,18 @@ public class AdminAuthService {
     }
 
     public boolean login(String email, String password) {
+
+        System.out.println("ADMIN LOGIN ATTEMPT: " + email);
+
         return adminRepository.findByEmail(email)
-                .map(admin -> passwordEncoder.matches(
-                        password, admin.getPassword()))
-                .orElse(false);
+                .map(admin -> {
+                    boolean valid = passwordEncoder.matches(password, admin.getPassword());
+                    System.out.println("ADMIN PASSWORD MATCH: " + valid);
+                    return valid;
+                })
+                .orElseGet(() -> {
+                    System.out.println("ADMIN EMAIL NOT FOUND");
+                    return false;
+                });
     }
 }
