@@ -21,20 +21,22 @@ public class AdminAuthService {
 
     public void createDefaultAdmin() {
         String email = "admin@carepoint.com";
+        String initialPassword = System.getenv("CAREPOINT_ADMIN_PASSWORD");
 
-        if (!adminRepository.existsByEmail(email)) {
-            Admin admin = new Admin();
-            admin.setEmail(email);
-            String initialPassword = System.getenv("CAREPOINT_ADMIN_PASSWORD");
-
-            if (initialPassword == null || initialPassword.isBlank()) {
-                System.out.println("CAREPOINT_ADMIN_PASSWORD is not configured. Admin initialization skipped.");
-                return;
-            }
-
-            admin.setPassword(passwordEncoder.encode(initialPassword));
-            adminRepository.save(admin);
+        if (initialPassword == null || initialPassword.isBlank()) {
+            System.out.println("CAREPOINT_ADMIN_PASSWORD is not configured.");
+            return;
         }
+
+        Admin admin = adminRepository.findByEmail(email)
+                .orElseGet(Admin::new);
+
+        admin.setEmail(email);
+        admin.setPassword(passwordEncoder.encode(initialPassword));
+
+        adminRepository.save(admin);
+
+        System.out.println("CarePoint admin account created/updated.");
     }
 
     public boolean login(String email, String password) {

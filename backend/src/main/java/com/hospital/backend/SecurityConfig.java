@@ -82,6 +82,11 @@ public class SecurityConfig {
                                                                 "/api/availability/doctor/**")
                                                 .permitAll()
 
+                                                .requestMatchers(
+                                                                HttpMethod.POST,
+                                                                "/api/departments")
+                                                .permitAll()
+
                                                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                                                 .anyRequest().authenticated())
