@@ -7,7 +7,7 @@ import { Observable, map, catchError, of, tap } from 'rxjs';
 })
 export class AuthService {
 
-    private apiUrl = 'https://carepoint-hospital-management-system-2u34.onrender.com/api/auth';
+    private apiUrl = '/api/auth';
 
     constructor(private http: HttpClient) { }
 
