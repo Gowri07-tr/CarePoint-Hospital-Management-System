@@ -10,6 +10,7 @@ A web-based hospital management application designed to simplify hospital admini
 - 
 admin mail:admin@carepoint.com
 pwd:grace4goose
+(takes a few seconds to load backend)
 ## 🛠️ Technologies Used
 
 **Frontend**
