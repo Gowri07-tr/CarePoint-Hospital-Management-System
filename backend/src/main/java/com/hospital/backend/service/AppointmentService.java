@@ -174,6 +174,10 @@ public class AppointmentService {
                             + e.getMessage());
         }
 
+        // SEND BOOKING CONFIRMATION EMAIL
+        emailNotificationService.sendAppointmentConfirmationEmail(
+                savedAppointment);
+
         return savedAppointment;
     }
 
@@ -256,6 +260,10 @@ public class AppointmentService {
                     "Google Calendar event creation failed: "
                             + e.getMessage());
         }
+
+        // SEND BOOKING CONFIRMATION EMAIL
+        emailNotificationService.sendAppointmentConfirmationEmail(
+                appointment);
 
         return appointment;
     }
