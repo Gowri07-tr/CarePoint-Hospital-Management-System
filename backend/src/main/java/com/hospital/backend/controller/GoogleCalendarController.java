@@ -47,7 +47,7 @@ public class GoogleCalendarController {
 
         session.removeAttribute("googleOAuthState");
 
-        String redirectUrl = "http://localhost:4200/appointments";
+        String redirectUrl = "https://care-point-hospital-management-syst.vercel.app/appointments";
 
         if (savedState == null || !savedState.equals(state)) {
             return redirect(redirectUrl + "?calendar=error");
