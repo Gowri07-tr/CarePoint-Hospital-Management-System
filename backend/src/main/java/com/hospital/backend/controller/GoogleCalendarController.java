@@ -2,8 +2,6 @@ package com.hospital.backend.controller;
 
 import com.hospital.backend.service.GoogleCalendarOAuthService;
 
-import jakarta.servlet.http.HttpSession;
-
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.io.IOException;
 import java.net.URI;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @RestController
 public class GoogleCalendarController {
@@ -22,26 +21,25 @@ public class GoogleCalendarController {
 
     private static final String REDIRECT_URL = "https://care-point-hospital-management-syst.vercel.app/appointments";
 
+    private final ConcurrentHashMap<String, Boolean> oauthStates = new ConcurrentHashMap<>();
+
     public GoogleCalendarController(
             GoogleCalendarOAuthService googleOAuthService) {
         this.googleOAuthService = googleOAuthService;
     }
 
     @GetMapping("/api/calendar/connect")
-    public ResponseEntity<Void> connectGoogleCalendar(
-            HttpSession session) {
+    public ResponseEntity<Void> connectGoogleCalendar() {
 
         System.out.println("GOOGLE CALENDAR CONNECTION STARTED");
 
         String state = UUID.randomUUID().toString();
 
-        session.setAttribute("googleOAuthState", state);
+        oauthStates.put(state, true);
 
-        System.out.println("OAuth state saved in session");
+        System.out.println("OAuth state generated and saved");
 
         String authorizationUrl = googleOAuthService.getAuthorizationUrl(state);
-
-        System.out.println("Redirecting to Google authorization");
 
         return ResponseEntity.status(HttpStatus.FOUND)
                 .location(URI.create(authorizationUrl))
@@ -52,26 +50,21 @@ public class GoogleCalendarController {
     public ResponseEntity<Void> googleCallback(
             @RequestParam(required = false) String code,
             @RequestParam(required = false) String state,
-            @RequestParam(required = false) String error,
-            HttpSession session) {
+            @RequestParam(required = false) String error) {
 
         System.out.println("GOOGLE OAUTH CALLBACK RECEIVED");
 
         if (error != null) {
-            System.err.println("Google OAuth returned error: " + error);
+            System.err.println("Google OAuth error: " + error);
             return redirect(REDIRECT_URL + "?calendar=error");
         }
 
         if (code == null || code.isBlank()) {
-            System.err.println("Authorization code is missing");
+            System.err.println("Authorization code missing");
             return redirect(REDIRECT_URL + "?calendar=error");
         }
 
-        String savedState = (String) session.getAttribute("googleOAuthState");
-
-        session.removeAttribute("googleOAuthState");
-
-        if (savedState == null || !savedState.equals(state)) {
+        if (state == null || oauthStates.remove(state) == null) {
             System.err.println("OAuth state validation failed");
             return redirect(REDIRECT_URL + "?calendar=error");
         }
@@ -81,16 +74,13 @@ public class GoogleCalendarController {
         try {
             googleOAuthService.exchangeAuthorizationCode(code);
 
-            System.out.println(
-                    "GOOGLE CALENDAR CONNECTED SUCCESSFULLY");
+            System.out.println("GOOGLE CALENDAR CONNECTED SUCCESSFULLY");
 
             return redirect(REDIRECT_URL + "?calendar=connected");
 
         } catch (IOException | RuntimeException e) {
 
-            System.err.println(
-                    "GOOGLE CALENDAR CONNECTION FAILED");
-
+            System.err.println("GOOGLE CALENDAR CONNECTION FAILED");
             e.printStackTrace();
 
             return redirect(REDIRECT_URL + "?calendar=error");
