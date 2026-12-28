@@ -169,9 +169,8 @@ public class AppointmentService {
 
         } catch (Exception e) {
 
-            System.err.println(
-                    "Google Calendar event creation failed: "
-                            + e.getMessage());
+            System.err.println("Google Calendar event creation failed:");
+            e.printStackTrace();
         }
 
         // SEND BOOKING CONFIRMATION EMAIL
@@ -256,9 +255,8 @@ public class AppointmentService {
 
         } catch (Exception e) {
 
-            System.err.println(
-                    "Google Calendar event creation failed: "
-                            + e.getMessage());
+            System.err.println("Google Calendar event creation failed:");
+            e.printStackTrace();
         }
 
         // SEND BOOKING CONFIRMATION EMAIL
