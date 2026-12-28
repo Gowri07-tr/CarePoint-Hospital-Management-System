@@ -33,11 +33,25 @@ public class GoogleCalendarOAuthService {
             @Value("${google.calendar.client-secret}") String clientSecret,
             @Value("${google.calendar.token-directory}") String tokenDirectory) {
 
+        System.out.println("========== GOOGLE CALENDAR CONFIG ==========");
+        System.out.println("Client ID present: " +
+                (clientId != null && !clientId.isBlank()));
+        System.out.println("Client ID format valid: " +
+                (clientId != null &&
+                        clientId.endsWith(".apps.googleusercontent.com")));
+        System.out.println("Client Secret present: " +
+                (clientSecret != null && !clientSecret.isBlank()));
+        System.out.println("Client ID length: " +
+                (clientId == null ? 0 : clientId.length()));
+        System.out.println("============================================");
+
         try {
             NetHttpTransport httpTransport = GoogleNetHttpTransport.newTrustedTransport();
 
             File directory = new File(tokenDirectory);
-            directory.mkdirs();
+            if (!directory.exists() && !directory.mkdirs()) {
+                throw new IOException("Could not create token directory");
+            }
 
             this.flow = new GoogleAuthorizationCodeFlow.Builder(
                     httpTransport,
